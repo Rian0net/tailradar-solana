@@ -1,0 +1,40 @@
+:root{--bg:#070b14;--panel:#0e1626;--panel2:#111c31;--line:#1d2b47;--txt:#e8eefc;--mut:#93a4c4;--acc:#14f195;--acc2:#9945ff;--warn:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b1040 0,transparent 60%),radial-gradient(700px 400px at 0 0,#04231a 0,transparent 55%),var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hero{padding:44px 0 26px}.brand{font-weight:800;letter-spacing:.04em;color:var(--acc);font-size:20px}.logo{color:var(--acc2)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:16px 0 12px}.grad{background:linear-gradient(90deg,var(--acc),#00c2ff,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:720px;font-size:17px}.sub b{color:var(--txt)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+button,.btnlink{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;text-decoration:none}
+button:hover,.btnlink:hover{border-color:var(--acc)}
+button.primary{background:linear-gradient(90deg,#0a3d2a,#123a6b);border-color:var(--acc);font-weight:700}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:140px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mut);font-size:13px}
+.src{color:var(--mut);font-size:13px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:22px 0 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button.on{background:var(--acc);color:#04231a;font-weight:700;border-color:var(--acc)}
+#search{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;min-width:220px;font-size:15px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tok{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.tok:hover{border-color:var(--acc)}
+.tok .top{display:flex;align-items:center;gap:10px}.tok img{width:32px;height:32px;border-radius:50%}
+.tok .nm{font-weight:700}.tok .sym{color:var(--mut);text-transform:uppercase;font-size:12px}
+.score{margin-left:auto;font-size:24px;font-weight:800;color:var(--acc)}
+.row{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:6px}.row b{color:var(--txt);font-weight:600}
+.up{color:var(--acc)!important}.down{color:#ff6b81!important}
+.bar{height:6px;background:#16233c;border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.why{color:var(--mut);font-size:12.5px;margin-top:8px;min-height:34px}
+.badge{display:inline-block;background:#2a1a4d;color:#c9a7ff;border-radius:20px;padding:1px 8px;font-size:11px;margin-left:6px}
+.detail,.brief,.method{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:22px 0}
+.detail h2,.brief h2,.method h2{margin:0 0 8px}
+.detail .links a{color:var(--acc);margin-right:16px}
+pre{background:#05080f;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:420px;font-size:12.5px}
+.briefhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}.card p{color:var(--mut);margin:6px 0 0;font-size:14px}
+.note{color:var(--mut);font-size:14px}.warn{color:var(--warn)}
+.empty{color:var(--mut);text-align:center;padding:30px}
+.foot{color:var(--mut);font-size:13px;padding:10px 18px 40px}
+code{background:#16233c;padding:1px 6px;border-radius:6px;font-size:.92em}
+@media(max-width:560px){.stat{min-width:calc(50% - 6px)}#search{width:100%}}
