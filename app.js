@@ -142,4 +142,10 @@ document.getElementById("dlBrief").onclick=()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(lastBrief||brief(),null,2)],{type:"application/json"}));
   a.download="tailradar-agent-brief.json";a.click();URL.revokeObjectURL(a.href);
 };
-load(false);
+load(false).then(()=>{const d=new URLSearchParams(location.search).get("demo");if(!d)return;
+ if(d==="momentum"||d==="volume"||d==="ath"||d==="trending"){document.querySelector(`#filters button[data-f="${d}"]`).click();window.scrollTo(0,520)}
+ if(d==="board")window.scrollTo(0,520);
+ if(d==="detail"){const t=document.querySelector(".tok");if(t)t.click();document.querySelector(".hero").style.display="none";document.getElementById("board").style.display="none";document.querySelector(".controls").style.display="none";window.scrollTo(0,0)}
+ if(d==="brief"){showBrief();document.querySelector(".hero").style.display="none";document.getElementById("board").style.display="none";document.querySelector(".controls").style.display="none";window.scrollTo(0,0)}
+ if(d==="method"){document.querySelector(".hero").style.display="none";document.getElementById("board").style.display="none";document.querySelector(".controls").style.display="none";window.scrollTo(0,0)}
+});
