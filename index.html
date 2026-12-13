@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailRadar — Solana Long-Tail Agent</title>
+<meta name="description" content="An agent-native radar that scores 250 Solana-ecosystem tokens from CoinGecko data and turns the long tail into a structured brief any AI agent can consume.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo">◉</span> TailRadar</div>
+    <h1>The Solana long tail,<br><span class="grad">scored for humans &amp; agents.</span></h1>
+    <p class="sub">Everyone fights over the top 100 coins. TailRadar scans <b>250 Solana-ecosystem tokens</b> from the CoinGecko API, computes a transparent <b>Tail Score</b> for each one, and publishes the result as a leaderboard for people — and a structured JSON brief for AI agents.</p>
+    <div class="cta">
+      <button id="briefBtn" class="primary">⚡ Generate Agent Brief (JSON)</button>
+      <button id="refreshBtn">↻ Refresh live data</button>
+      <a class="btnlink" href="#method">How the score works</a>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="src" id="srcLine">Loading data…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls">
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All long-tail</button>
+      <button data-f="momentum">Momentum</button>
+      <button data-f="volume">Volume spike</button>
+      <button data-f="ath">Far from ATH</button>
+      <button data-f="trending">Trending</button>
+    </div>
+    <input id="search" type="search" placeholder="Search name or symbol…" aria-label="Search tokens">
+  </section>
+
+  <section id="board" class="board" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No tokens match that filter.</p>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section id="briefBox" class="brief" hidden>
+    <div class="briefhead">
+      <h2>Agent Brief</h2>
+      <div>
+        <button id="copyBrief">Copy JSON</button>
+        <button id="dlBrief">Download .json</button>
+      </div>
+    </div>
+    <p>Machine-readable output: top movers, scores and the reasons behind them. Any AI agent can ingest this directly — see <code>agent.json</code> and <code>llms.txt</code> in the repo.</p>
+    <pre id="briefPre"></pre>
+  </section>
+
+  <section id="method" class="method">
+    <h2>How the Tail Score works (0–100)</h2>
+    <p>Every point is explainable. No black box, no paid placement.</p>
+    <div class="grid">
+      <div class="card"><b>Momentum 24h — up to 20</b><p>24h price change mapped from −10% (0 pts) to +30% (20 pts).</p></div>
+      <div class="card"><b>Momentum 7d — up to 15</b><p>7-day change mapped from −20% (0 pts) to +60% (15 pts). Rewards sustained moves, not one-candle pumps.</p></div>
+      <div class="card"><b>Volume / market cap — up to 25</b><p>Log-scaled turnover ratio. A small token trading its whole market cap in a day is where long-tail action lives.</p></div>
+      <div class="card"><b>Distance from ATH — up to 15</b><p>Sweet spot around −70% from all-time high: beaten down enough to have room, not so dead it never moved.</p></div>
+      <div class="card"><b>Long-tail rank bonus — up to 10</b><p>Rank &gt; 500 earns 10, &gt; 200 earns 8, &gt; 100 earns 6. Unranked tokens earn 8 — the deepest tail.</p></div>
+      <div class="card"><b>Liquidity + trending — up to 15</b><p>Absolute 24h volume (log scale, up to 10) plus 5 if the token is on CoinGecko trending right now.</p></div>
+    </div>
+    <p class="note">Stablecoins and wrapped majors (USDT, USDC, wSOL, cbBTC…) are detected and excluded from the ranking — they are not long-tail opportunities. Data: CoinGecko API, <code>/coins/markets?category=solana-ecosystem</code> (250 tokens) + <code>/search/trending</code>. Results are cached for 10 minutes; if the API rate-limits, TailRadar falls back to a bundled snapshot so the radar never goes blank.</p>
+    <p class="note">Solana link: every token here lives in the Solana ecosystem. Detail cards link out to Solscan search and the CoinGecko coin page so you can verify the mint and trade route yourself before touching Jupiter or any DEX.</p>
+    <p class="note warn">Not financial advice. Long-tail tokens are illiquid and can go to zero. The Tail Score ranks attention and momentum — it does not predict price.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>TailRadar · Built for the Long Tail Hackathon (CoinGecko API × Superteam, Solana) · Data by CoinGecko · MIT License</p>
+</footer>
+
+<script src="snapshot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
