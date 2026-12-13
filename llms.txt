@@ -1,0 +1,26 @@
+# TailRadar — Solana Long-Tail Agent
+
+> TailRadar scans 250 Solana-ecosystem tokens from the CoinGecko API and ranks the long tail (rank > 100, unranked, small caps) with a transparent Tail Score. It is built for both humans and AI agents.
+
+## What agents can do here
+- Get the top long-tail movers on Solana with scores and human-readable reasons.
+- Recompute the ranking from public CoinGecko endpoints (no key required for basic use).
+- Use the Agent Brief JSON as a structured input for research, alerting, or watchlist agents.
+
+## Data
+- GET https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=volume_desc&per_page=250&page=1&price_change_percentage=24h,7d,30d
+- GET https://api.coingecko.com/api/v3/search/trending
+- Cache for at least 10 minutes; respect rate limits. A bundled snapshot is the fallback.
+
+## Tail Score (0-100)
+- Momentum 24h: 0-20 (mapped -10%..+30%)
+- Momentum 7d: 0-15 (mapped -20%..+60%)
+- Volume/market-cap turnover: 0-25 (log scaled)
+- Distance from ATH: 0-15 (sweet spot about -70%)
+- Long-tail rank bonus: 0-10 (rank >500 highest; unranked = 8)
+- Liquidity: 0-10 (log 24h volume)
+- CoinGecko trending: +5
+- Exclude stablecoins and wrapped majors from ranking.
+
+## Safety
+Not financial advice. Verify every mint address on Solscan before trading; symbols in the long tail are easy to spoof.
